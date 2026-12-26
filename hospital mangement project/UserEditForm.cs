@@ -30,19 +30,19 @@ public partial class UserEditForm : Form, IEditDialog
     {
         if (usernameTextBox.Text.Trim().Length == 0)
         {
-            DialogSupport.Warn(this, "Username is required.");
+            DialogSupport.Warn(this, "Enter username.");
             usernameTextBox.Focus();
             return;
         }
         if (roleComboBox.SelectedItem is null)
         {
-            DialogSupport.Warn(this, "Role is required.");
+            DialogSupport.Warn(this, "Select role.");
             roleComboBox.Focus();
             return;
         }
         if (passwordTextBox.Text.Length == 0 && isNew)
         {
-            DialogSupport.Warn(this, "Password is required.");
+            DialogSupport.Warn(this, "Enter password.");
             passwordTextBox.Focus();
             return;
         }

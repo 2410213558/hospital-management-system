@@ -29,7 +29,7 @@ public partial class BookingForm : Form, IEditDialog
     {
         if (doctorComboBox.SelectedItem is not LookupItem { Value: not null })
         {
-            DialogSupport.Warn(this, "Doctor is required.");
+            DialogSupport.Warn(this, "Select doctor.");
             doctorComboBox.Focus();
             return;
         }

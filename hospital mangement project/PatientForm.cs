@@ -23,9 +23,17 @@ public partial class PatientForm : Form
 
     private void SavePatient_Click(object? sender, EventArgs e)
     {
-        if (string.IsNullOrWhiteSpace(patientNameBox.Text) || string.IsNullOrWhiteSpace(phoneBox.Text))
+        if (string.IsNullOrWhiteSpace(patientNameBox.Text))
         {
-            MessageBox.Show(this, "Enter the patient's name and phone number.", "Missing information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            MessageBox.Show(this, "Enter full name.", "Missing information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            patientNameBox.Focus();
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(phoneBox.Text))
+        {
+            MessageBox.Show(this, "Enter phone number.", "Missing information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            phoneBox.Focus();
             return;
         }
 

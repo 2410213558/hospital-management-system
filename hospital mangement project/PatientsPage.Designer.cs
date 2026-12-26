@@ -29,6 +29,8 @@ namespace hospital_mangement_project
         /// </summary>
         private void InitializeComponent()
         {
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             dataGrid = new DataGridView();
             toolbarPanel = new Panel();
             countLabel = new Label();
@@ -42,35 +44,40 @@ namespace hospital_mangement_project
             // 
             // dataGrid
             // 
-            DataGridViewCellStyle dataGridHeaderStyle = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridCellStyle = new DataGridViewCellStyle();
-            dataGridHeaderStyle.BackColor = Color.FromArgb(252, 237, 242);
-            dataGridHeaderStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            dataGridHeaderStyle.ForeColor = Color.FromArgb(146, 12, 52);
-            dataGridHeaderStyle.SelectionBackColor = Color.FromArgb(252, 237, 242);
-            dataGridHeaderStyle.SelectionForeColor = Color.FromArgb(146, 12, 52);
-            dataGridCellStyle.SelectionBackColor = Color.FromArgb(247, 224, 232);
-            dataGridCellStyle.SelectionForeColor = Color.FromArgb(25, 38, 63);
             dataGrid.AllowUserToAddRows = false;
             dataGrid.AllowUserToDeleteRows = false;
             dataGrid.AllowUserToResizeRows = false;
             dataGrid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGrid.BackgroundColor = Color.White;
-            dataGrid.BorderStyle = BorderStyle.FixedSingle;
-            dataGrid.ColumnHeadersDefaultCellStyle = dataGridHeaderStyle;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(252, 237, 242);
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            dataGridViewCellStyle1.ForeColor = Color.FromArgb(146, 12, 52);
+            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(252, 237, 242);
+            dataGridViewCellStyle1.SelectionForeColor = Color.FromArgb(146, 12, 52);
+            dataGrid.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dataGrid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGrid.DefaultCellStyle = dataGridCellStyle;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = SystemColors.Window;
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(247, 224, 232);
+            dataGridViewCellStyle2.SelectionForeColor = Color.FromArgb(25, 38, 63);
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            dataGrid.DefaultCellStyle = dataGridViewCellStyle2;
             dataGrid.Dock = DockStyle.Fill;
             dataGrid.EnableHeadersVisualStyles = false;
+            dataGrid.Location = new Point(0, 57);
             dataGrid.MultiSelect = false;
+            dataGrid.Name = "dataGrid";
             dataGrid.ReadOnly = true;
             dataGrid.RowHeadersVisible = false;
+            dataGrid.RowHeadersWidth = 62;
             dataGrid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGrid.Size = new Size(900, 400);
-            dataGrid.Name = "dataGrid";
+            dataGrid.Size = new Size(1000, 486);
             dataGrid.TabIndex = 0;
-            dataGrid.CellFormatting += dataGrid_CellFormatting;
+            dataGrid.CellContentClick += dataGrid_CellContentClick;
             dataGrid.CellDoubleClick += dataGrid_CellDoubleClick;
+            dataGrid.CellFormatting += dataGrid_CellFormatting;
             dataGrid.DataBindingComplete += dataGrid_DataBindingComplete;
             // 
             // toolbarPanel
@@ -81,27 +88,30 @@ namespace hospital_mangement_project
             toolbarPanel.Controls.Add(editButton);
             toolbarPanel.Controls.Add(addButton);
             toolbarPanel.Dock = DockStyle.Top;
-            toolbarPanel.Padding = new Padding(0, 8, 0, 8);
-            toolbarPanel.Size = new Size(900, 52);
+            toolbarPanel.Location = new Point(0, 0);
             toolbarPanel.Name = "toolbarPanel";
+            toolbarPanel.Padding = new Padding(0, 9, 0, 9);
+            toolbarPanel.Size = new Size(1000, 57);
             toolbarPanel.TabIndex = 1;
             // 
             // countLabel
             // 
             countLabel.AutoSize = true;
             countLabel.ForeColor = Color.FromArgb(111, 121, 139);
-            countLabel.Location = new Point(340, 16);
-            countLabel.Text = "0 shown";
+            countLabel.Location = new Point(378, 17);
             countLabel.Name = "countLabel";
+            countLabel.Size = new Size(79, 25);
             countLabel.TabIndex = 0;
+            countLabel.Text = "0 shown";
             // 
             // searchTextBox
             // 
             searchTextBox.Dock = DockStyle.Left;
             searchTextBox.Font = new Font("Segoe UI", 11F);
-            searchTextBox.PlaceholderText = "Search patients…";
-            searchTextBox.Size = new Size(320, 32);
+            searchTextBox.Location = new Point(0, 9);
             searchTextBox.Name = "searchTextBox";
+            searchTextBox.PlaceholderText = "Search patients…";
+            searchTextBox.Size = new Size(355, 37);
             searchTextBox.TabIndex = 1;
             searchTextBox.TextChanged += searchTextBox_TextChanged;
             // 
@@ -111,15 +121,15 @@ namespace hospital_mangement_project
             deleteButton.Cursor = Cursors.Hand;
             deleteButton.Dock = DockStyle.Right;
             deleteButton.FlatAppearance.BorderColor = Color.FromArgb(146, 12, 52);
-            deleteButton.FlatAppearance.BorderSize = 1;
             deleteButton.FlatStyle = FlatStyle.Flat;
             deleteButton.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             deleteButton.ForeColor = Color.FromArgb(146, 12, 52);
-            deleteButton.Size = new Size(100, 36);
+            deleteButton.Location = new Point(567, 9);
+            deleteButton.Name = "deleteButton";
+            deleteButton.Size = new Size(111, 39);
+            deleteButton.TabIndex = 2;
             deleteButton.Text = "Delete";
             deleteButton.UseVisualStyleBackColor = false;
-            deleteButton.Name = "deleteButton";
-            deleteButton.TabIndex = 2;
             deleteButton.Click += deleteButton_Click;
             // 
             // editButton
@@ -128,15 +138,15 @@ namespace hospital_mangement_project
             editButton.Cursor = Cursors.Hand;
             editButton.Dock = DockStyle.Right;
             editButton.FlatAppearance.BorderColor = Color.FromArgb(146, 12, 52);
-            editButton.FlatAppearance.BorderSize = 1;
             editButton.FlatStyle = FlatStyle.Flat;
             editButton.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             editButton.ForeColor = Color.FromArgb(146, 12, 52);
-            editButton.Size = new Size(100, 36);
+            editButton.Location = new Point(678, 9);
+            editButton.Name = "editButton";
+            editButton.Size = new Size(111, 39);
+            editButton.TabIndex = 3;
             editButton.Text = "Edit";
             editButton.UseVisualStyleBackColor = false;
-            editButton.Name = "editButton";
-            editButton.TabIndex = 3;
             editButton.Click += editButton_Click;
             // 
             // addButton
@@ -148,26 +158,26 @@ namespace hospital_mangement_project
             addButton.FlatStyle = FlatStyle.Flat;
             addButton.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             addButton.ForeColor = Color.White;
-            addButton.Size = new Size(190, 36);
+            addButton.Location = new Point(789, 9);
+            addButton.Name = "addButton";
+            addButton.Size = new Size(211, 39);
+            addButton.TabIndex = 4;
             addButton.Text = "+  Add patient";
             addButton.UseVisualStyleBackColor = false;
-            addButton.Name = "addButton";
-            addButton.TabIndex = 4;
             addButton.Click += addButton_Click;
             // 
             // PatientsPage
             // 
+            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(dataGrid);
             Controls.Add(toolbarPanel);
-            AutoScaleDimensions = new SizeF(9F, 23F);
-            AutoScaleMode = AutoScaleMode.Font;
-            Size = new Size(900, 500);
             Name = "PatientsPage";
+            Size = new Size(1000, 543);
             ((System.ComponentModel.ISupportInitialize)dataGrid).EndInit();
             toolbarPanel.ResumeLayout(false);
             toolbarPanel.PerformLayout();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion

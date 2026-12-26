@@ -32,37 +32,37 @@ public partial class StaffEditForm : Form, IEditDialog
     {
         if (nameTextBox.Text.Trim().Length == 0)
         {
-            DialogSupport.Warn(this, "Full name is required.");
+            DialogSupport.Warn(this, "Enter full name.");
             nameTextBox.Focus();
             return;
         }
         if (roleComboBox.SelectedItem is null)
         {
-            DialogSupport.Warn(this, "Role is required.");
+            DialogSupport.Warn(this, "Select role.");
             roleComboBox.Focus();
             return;
         }
         if (departmentTextBox.Text.Trim().Length == 0)
         {
-            DialogSupport.Warn(this, "Department is required.");
+            DialogSupport.Warn(this, "Enter department.");
             departmentTextBox.Focus();
             return;
         }
         if (phoneTextBox.Text.Trim().Length == 0)
         {
-            DialogSupport.Warn(this, "Phone is required.");
+            DialogSupport.Warn(this, "Enter phone number.");
             phoneTextBox.Focus();
             return;
         }
         if (shiftComboBox.SelectedItem is null)
         {
-            DialogSupport.Warn(this, "Shift is required.");
+            DialogSupport.Warn(this, "Select shift.");
             shiftComboBox.Focus();
             return;
         }
         if (statusComboBox.SelectedItem is null)
         {
-            DialogSupport.Warn(this, "Status is required.");
+            DialogSupport.Warn(this, "Select status.");
             statusComboBox.Focus();
             return;
         }

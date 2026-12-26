@@ -75,6 +75,7 @@
             loginCard.Name = "loginCard";
             loginCard.Size = new Size(470, 390);
             loginCard.TabIndex = 3;
+            loginCard.Paint += loginCard_Paint;
             // 
             // loginTitle
             // 
@@ -83,7 +84,7 @@
             loginTitle.ForeColor = Color.FromArgb(25, 38, 63);
             loginTitle.Location = new Point(38, 28);
             loginTitle.Name = "loginTitle";
-            loginTitle.Size = new Size(237, 45);
+            loginTitle.Size = new Size(281, 51);
             loginTitle.TabIndex = 0;
             loginTitle.Text = "Welcome back";
             // 
@@ -93,7 +94,7 @@
             loginHint.ForeColor = Color.FromArgb(111, 121, 139);
             loginHint.Location = new Point(40, 67);
             loginHint.Name = "loginHint";
-            loginHint.Size = new Size(296, 23);
+            loginHint.Size = new Size(337, 28);
             loginHint.TabIndex = 1;
             loginHint.Text = "Sign in to continue to the dashboard.";
             // 
@@ -104,7 +105,7 @@
             usernameLabel.ForeColor = Color.FromArgb(25, 38, 63);
             usernameLabel.Location = new Point(40, 119);
             usernameLabel.Name = "usernameLabel";
-            usernameLabel.Size = new Size(87, 21);
+            usernameLabel.Size = new Size(101, 25);
             usernameLabel.TabIndex = 2;
             usernameLabel.Text = "Username";
             // 
@@ -114,7 +115,7 @@
             usernameBox.Font = new Font("Segoe UI", 11F);
             usernameBox.Location = new Point(40, 144);
             usernameBox.Name = "usernameBox";
-            usernameBox.Size = new Size(386, 32);
+            usernameBox.Size = new Size(386, 37);
             usernameBox.TabIndex = 3;
             // 
             // passwordLabel
@@ -124,7 +125,7 @@
             passwordLabel.ForeColor = Color.FromArgb(25, 38, 63);
             passwordLabel.Location = new Point(40, 191);
             passwordLabel.Name = "passwordLabel";
-            passwordLabel.Size = new Size(82, 21);
+            passwordLabel.Size = new Size(97, 25);
             passwordLabel.TabIndex = 4;
             passwordLabel.Text = "Password";
             // 
@@ -134,7 +135,7 @@
             passwordBox.Font = new Font("Segoe UI", 11F);
             passwordBox.Location = new Point(40, 216);
             passwordBox.Name = "passwordBox";
-            passwordBox.Size = new Size(386, 32);
+            passwordBox.Size = new Size(386, 37);
             passwordBox.TabIndex = 5;
             passwordBox.UseSystemPasswordChar = true;
             passwordBox.KeyDown += PasswordBox_KeyDown;
@@ -172,7 +173,7 @@
             brand.ForeColor = Color.FromArgb(146, 12, 52);
             brand.Location = new Point(60, 9);
             brand.Name = "brand";
-            brand.Size = new Size(69, 62);
+            brand.Size = new Size(81, 74);
             brand.TabIndex = 0;
             brand.Text = "✚";
             // 
@@ -183,7 +184,7 @@
             heading.ForeColor = Color.FromArgb(25, 38, 63);
             heading.Location = new Point(135, 9);
             heading.Name = "heading";
-            heading.Size = new Size(542, 50);
+            heading.Size = new Size(647, 60);
             heading.TabIndex = 1;
             heading.Text = "Hospital Management System";
             // 
@@ -194,7 +195,7 @@
             subheading.ForeColor = Color.FromArgb(111, 121, 139);
             subheading.Location = new Point(135, 66);
             subheading.Name = "subheading";
-            subheading.Size = new Size(323, 23);
+            subheading.Size = new Size(370, 28);
             subheading.TabIndex = 2;
             subheading.Text = "Secure access to your hospital workspace";
             // 
@@ -206,13 +207,13 @@
             demoLabel.ForeColor = Color.FromArgb(111, 121, 139);
             demoLabel.Location = new Point(397, 574);
             demoLabel.Name = "demoLabel";
-            demoLabel.Size = new Size(248, 20);
+            demoLabel.Size = new Size(301, 25);
             demoLabel.TabIndex = 4;
             demoLabel.Text = "Demo sign-in:  admin   /   admin123";
             // 
             // LoginForm
             // 
-            AutoScaleDimensions = new SizeF(9F, 23F);
+            AutoScaleDimensions = new SizeF(11F, 28F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(244, 246, 250);
             ClientSize = new Size(1000, 700);

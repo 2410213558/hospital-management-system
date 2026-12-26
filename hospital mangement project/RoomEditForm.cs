@@ -31,19 +31,19 @@ public partial class RoomEditForm : Form, IEditDialog
     {
         if (roomNumberTextBox.Text.Trim().Length == 0)
         {
-            DialogSupport.Warn(this, "Room number is required.");
+            DialogSupport.Warn(this, "Enter room number.");
             roomNumberTextBox.Focus();
             return;
         }
         if (roomTypeComboBox.SelectedItem is null)
         {
-            DialogSupport.Warn(this, "Type is required.");
+            DialogSupport.Warn(this, "Select type.");
             roomTypeComboBox.Focus();
             return;
         }
         if (statusComboBox.SelectedItem is null)
         {
-            DialogSupport.Warn(this, "Status is required.");
+            DialogSupport.Warn(this, "Select status.");
             statusComboBox.Focus();
             return;
         }

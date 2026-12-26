@@ -31,19 +31,19 @@ public partial class InvoiceEditForm : Form, IEditDialog
     {
         if (patientComboBox.SelectedItem is not LookupItem { Value: not null })
         {
-            DialogSupport.Warn(this, "Patient is required.");
+            DialogSupport.Warn(this, "Select patient.");
             patientComboBox.Focus();
             return;
         }
         if (descriptionTextBox.Text.Trim().Length == 0)
         {
-            DialogSupport.Warn(this, "Description is required.");
+            DialogSupport.Warn(this, "Enter description.");
             descriptionTextBox.Focus();
             return;
         }
         if (statusComboBox.SelectedItem is null)
         {
-            DialogSupport.Warn(this, "Status is required.");
+            DialogSupport.Warn(this, "Select status.");
             statusComboBox.Focus();
             return;
         }

@@ -31,19 +31,19 @@ public partial class MedicalRecordEditForm : Form, IEditDialog
     {
         if (patientComboBox.SelectedItem is not LookupItem { Value: not null })
         {
-            DialogSupport.Warn(this, "Patient is required.");
+            DialogSupport.Warn(this, "Select patient.");
             patientComboBox.Focus();
             return;
         }
         if (diagnosisTextBox.Text.Trim().Length == 0)
         {
-            DialogSupport.Warn(this, "Diagnosis is required.");
+            DialogSupport.Warn(this, "Enter diagnosis.");
             diagnosisTextBox.Focus();
             return;
         }
         if (treatmentTextBox.Text.Trim().Length == 0)
         {
-            DialogSupport.Warn(this, "Treatment is required.");
+            DialogSupport.Warn(this, "Enter treatment.");
             treatmentTextBox.Focus();
             return;
         }

@@ -28,7 +28,7 @@ public partial class ContactForm : Form, IEditDialog
     {
         if (phoneTextBox.Text.Trim().Length == 0)
         {
-            DialogSupport.Warn(this, "Phone is required.");
+            DialogSupport.Warn(this, "Enter phone number.");
             phoneTextBox.Focus();
             return;
         }

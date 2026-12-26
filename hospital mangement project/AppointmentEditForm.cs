@@ -31,19 +31,19 @@ public partial class AppointmentEditForm : Form, IEditDialog
     {
         if (patientComboBox.SelectedItem is not LookupItem { Value: not null })
         {
-            DialogSupport.Warn(this, "Patient is required.");
+            DialogSupport.Warn(this, "Select patient.");
             patientComboBox.Focus();
             return;
         }
         if (doctorComboBox.SelectedItem is not LookupItem { Value: not null })
         {
-            DialogSupport.Warn(this, "Doctor is required.");
+            DialogSupport.Warn(this, "Select doctor.");
             doctorComboBox.Focus();
             return;
         }
         if (statusComboBox.SelectedItem is null)
         {
-            DialogSupport.Warn(this, "Status is required.");
+            DialogSupport.Warn(this, "Select status.");
             statusComboBox.Focus();
             return;
         }

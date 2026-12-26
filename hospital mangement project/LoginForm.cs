@@ -82,5 +82,10 @@
                 MessageBox.Show(this, $"Login could not be completed.\n\n{exception.Message}", "Login error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        private void loginCard_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }

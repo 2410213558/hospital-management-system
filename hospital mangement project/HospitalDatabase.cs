@@ -1,4 +1,4 @@
-using System.Data;
+﻿using System.Data;
 using System.Security.Cryptography;
 using Microsoft.Data.Sqlite;
 
@@ -139,6 +139,74 @@ internal static partial class HospitalDatabase
         command.Parameters.AddWithValue("$dob", dateOfBirth.ToString("yyyy-MM-dd"));
         command.Parameters.AddWithValue("$phone", phone.Trim());
         command.ExecuteNonQuery();
+    }
+
+    // ---------------------------------------------------------------- Patients (CRUD)
+
+    public static DataRow? GetPatient(long id) => QueryRow("SELECT * FROM Patients WHERE Id = $id", ("$id", id));
+
+    public static void UpdatePatient(long id, string name, string gender, DateTime dateOfBirth, string phone)
+    {
+        Execute("UPDATE Patients SET Name = $name, Gender = $gender, DateOfBirth = $dob, Phone = $phone WHERE Id = $id",
+            ("$id", id), ("$name", name.Trim()), ("$gender", gender), ("$dob", dateOfBirth.ToString("yyyy-MM-dd")), ("$phone", phone.Trim()));
+    }
+
+    /// <summary>Fails (foreign key) while the patient still has appointments, records or invoices.</summary>
+    public static void DeletePatient(long id) => Execute("DELETE FROM Patients WHERE Id = $id", ("$id", id));
+
+    // ---------------------------------------------------------------- Appointments (CRUD)
+
+    public static void AddAppointment(long patientId, string doctor, DateTime date, string time, string status)
+    {
+        Execute("INSERT INTO Appointments (PatientId, Doctor, AppointmentDate, AppointmentTime, Status) VALUES ($p, $doctor, $date, $time, $status)",
+            ("$p", patientId), ("$doctor", doctor), ("$date", date.ToString("yyyy-MM-dd")), ("$time", time), ("$status", status));
+    }
+
+    public static DataRow? GetAppointment(long id) => QueryRow("SELECT * FROM Appointments WHERE Id = $id", ("$id", id));
+
+    public static void UpdateAppointment(long id, long patientId, string doctor, DateTime date, string time, string status)
+    {
+        Execute("UPDATE Appointments SET PatientId = $p, Doctor = $doctor, AppointmentDate = $date, AppointmentTime = $time, Status = $status WHERE Id = $id",
+            ("$id", id), ("$p", patientId), ("$doctor", doctor), ("$date", date.ToString("yyyy-MM-dd")), ("$time", time), ("$status", status));
+    }
+
+    public static void DeleteAppointment(long id) => Execute("DELETE FROM Appointments WHERE Id = $id", ("$id", id));
+
+    // ---------------------------------------------------------------- Medical records (CRUD)
+
+    public static void AddMedicalRecord(long patientId, string diagnosis, string treatment, string notes, DateTime date)
+    {
+        Execute("INSERT INTO MedicalRecords (PatientId, Diagnosis, Treatment, Notes, CreatedAt) VALUES ($p, $diagnosis, $treatment, $notes, $date)",
+            ("$p", patientId), ("$diagnosis", diagnosis), ("$treatment", treatment), ("$notes", notes), ("$date", date.ToString("yyyy-MM-dd")));
+    }
+
+    public static DataRow? GetMedicalRecord(long id) => QueryRow("SELECT * FROM MedicalRecords WHERE Id = $id", ("$id", id));
+
+    public static void UpdateMedicalRecord(long id, long patientId, string diagnosis, string treatment, string notes, DateTime date)
+    {
+        Execute("UPDATE MedicalRecords SET PatientId = $p, Diagnosis = $diagnosis, Treatment = $treatment, Notes = $notes, CreatedAt = $date WHERE Id = $id",
+            ("$id", id), ("$p", patientId), ("$diagnosis", diagnosis), ("$treatment", treatment), ("$notes", notes), ("$date", date.ToString("yyyy-MM-dd")));
+    }
+
+    public static void DeleteMedicalRecord(long id) => Execute("DELETE FROM MedicalRecords WHERE Id = $id", ("$id", id));
+
+    // ---------------------------------------------------------------- helpers
+
+    private static void Execute(string sql, params (string Name, object Value)[] parameters)
+    {
+        using var connection = new SqliteConnection(ConnectionString);
+        connection.Open();
+        using var command = connection.CreateCommand();
+        command.CommandText = sql;
+        foreach (var (name, value) in parameters)
+            command.Parameters.AddWithValue(name, value);
+        command.ExecuteNonQuery();
+    }
+
+    private static DataRow? QueryRow(string sql, params (string Name, object? Value)[] parameters)
+    {
+        var table = Query(sql, parameters);
+        return table.Rows.Count == 0 ? null : table.Rows[0];
     }
 
     private static DataTable ReadTable(string sql)

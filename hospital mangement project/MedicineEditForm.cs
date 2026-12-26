@@ -31,13 +31,13 @@ public partial class MedicineEditForm : Form, IEditDialog
     {
         if (nameTextBox.Text.Trim().Length == 0)
         {
-            DialogSupport.Warn(this, "Medicine is required.");
+            DialogSupport.Warn(this, "Enter medicine.");
             nameTextBox.Focus();
             return;
         }
         if (categoryTextBox.Text.Trim().Length == 0)
         {
-            DialogSupport.Warn(this, "Category is required.");
+            DialogSupport.Warn(this, "Enter category.");
             categoryTextBox.Focus();
             return;
         }

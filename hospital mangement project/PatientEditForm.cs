@@ -32,19 +32,19 @@ public partial class PatientEditForm : Form, IEditDialog
     {
         if (nameTextBox.Text.Trim().Length == 0)
         {
-            DialogSupport.Warn(this, "Full name is required.");
+            DialogSupport.Warn(this, "Enter full name.");
             nameTextBox.Focus();
             return;
         }
         if (genderComboBox.SelectedItem is null)
         {
-            DialogSupport.Warn(this, "Gender is required.");
+            DialogSupport.Warn(this, "Select gender.");
             genderComboBox.Focus();
             return;
         }
         if (phoneTextBox.Text.Trim().Length == 0)
         {
-            DialogSupport.Warn(this, "Phone is required.");
+            DialogSupport.Warn(this, "Enter phone number.");
             phoneTextBox.Focus();
             return;
         }
